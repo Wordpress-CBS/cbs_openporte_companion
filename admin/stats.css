@@ -1,0 +1,134 @@
+.cb-openporte-companion-stats__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.cb-openporte-companion-stats__card {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-radius: 4px;
+  min-width: 140px;
+  padding: 1rem 1.25rem;
+}
+
+.cb-openporte-companion-stats__card-label {
+  color: #646970;
+  display: block;
+  font-size: 12px;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+}
+
+.cb-openporte-companion-stats__card strong {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.cb-openporte-companion-stats__chart {
+  align-items: flex-end;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-radius: 4px;
+  display: flex;
+  gap: 8px;
+  height: 220px;
+  overflow-x: auto;
+  padding: 1rem 1rem 0.5rem;
+}
+
+.cb-openporte-companion-stats__bar-group {
+  flex: 1 1 0;
+  min-width: 36px;
+  text-align: center;
+}
+
+.cb-openporte-companion-stats__bars {
+  align-items: flex-end;
+  display: flex;
+  gap: 3px;
+  height: 160px;
+  justify-content: center;
+}
+
+.cb-openporte-companion-stats__bar {
+  border-radius: 2px 2px 0 0;
+  display: block;
+  width: 12px;
+}
+
+.cb-openporte-companion-stats__bar--pass {
+  background: #00a32a;
+}
+
+.cb-openporte-companion-stats__bar--fail {
+  background: #d63638;
+}
+
+.cb-openporte-companion-stats__bar-label {
+  color: #646970;
+  display: block;
+  font-size: 11px;
+  margin-top: 0.35rem;
+}
+
+.cb-openporte-companion-stats__legend {
+  color: #646970;
+  font-size: 12px;
+  margin-top: 0.75rem;
+}
+
+.cb-openporte-companion-stats__swatch {
+  border-radius: 2px;
+  display: inline-block;
+  height: 10px;
+  margin: 0 0.25rem 0 1rem;
+  vertical-align: middle;
+  width: 10px;
+}
+
+.cb-openporte-companion-stats__swatch--pass {
+  background: #00a32a;
+  margin-left: 0;
+}
+
+.cb-openporte-companion-stats__swatch--fail {
+  background: #d63638;
+}
+
+.cb-openporte-companion-stats--widget {
+  margin: -12px -12px 0;
+}
+
+.cb-openporte-companion-stats--widget .cb-openporte-companion-stats__cards {
+  margin: 0 0 1rem;
+}
+
+.cb-openporte-companion-stats--widget .cb-openporte-companion-stats__card {
+  flex: 1 1 30%;
+  min-width: 0;
+  padding: 0.75rem;
+}
+
+.cb-openporte-companion-stats--widget .cb-openporte-companion-stats__card strong {
+  font-size: 22px;
+}
+
+.cb-openporte-companion-stats--widget .cb-openporte-companion-stats__widget-heading {
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.cb-openporte-companion-stats--widget .cb-openporte-companion-stats__chart {
+  height: 160px;
+}
+
+.cb-openporte-companion-stats--widget .cb-openporte-companion-stats__bars {
+  height: 110px;
+}
+
+.cb-openporte-companion-stats--widget .cb-openporte-companion-stats__widget-footer {
+  margin: 0.75rem 0 0;
+  text-align: right;
+}

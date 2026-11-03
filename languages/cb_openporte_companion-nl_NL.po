@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Code Blauw OpenPorte Companion 1.4.0\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: cb_openporte_companion\n"
+
+msgid "Could not verify you are not a robot. Please complete the check and try again."
+msgstr "We konden niet verifiëren dat je geen robot bent. Voltooi de controle en probeer het opnieuw."
+
+msgid "Verification"
+msgstr "Verificatie"
+
+msgid "Code Blauw OpenPorte Companion requires the OpenPorte plugin to be installed and active."
+msgstr "Code Blauw OpenPorte Companion vereist dat de OpenPorte-plugin is geïnstalleerd en actief."
+
+msgid "OpenPorte verification stats"
+msgstr "OpenPorte-verificatiestatistieken"
+
+msgid "OpenPorte Stats"
+msgstr "OpenPorte-statistieken"
+
+msgid "Stats"
+msgstr "Statistieken"
+
+msgid "OpenPorte verifications"
+msgstr "OpenPorte-verificaties"
+
+msgid "You do not have permission to reset stats."
+msgstr "Je hebt geen rechten om statistieken te resetten."
+
+msgid "Stats were reset."
+msgstr "Statistieken zijn gereset."
+
+msgid "Counts every local OpenPorte verify() on this site (forms, login, comments, etc.). OpenPorte itself has no built-in analytics dashboard."
+msgstr "Telt elke lokale OpenPorte verify() op deze site (formulieren, login, reacties, enz.). OpenPorte zelf heeft geen ingebouwd analytics-dashboard."
+
+msgid "Reset all stats"
+msgstr "Alle statistieken resetten"
+
+msgid "Reset all verification stats?"
+msgstr "Alle verificatiestatistieken resetten?"
+
+msgid "Passed"
+msgstr "Geslaagd"
+
+msgid "Failed"
+msgstr "Mislukt"
+
+msgid "Pass rate"
+msgstr "Slagingspercentage"
+
+msgid "Last 14 days"
+msgstr "Afgelopen 14 dagen"
+
+msgid "Last 7 days"
+msgstr "Afgelopen 7 dagen"
+
+msgid "Bar chart of daily verifications"
+msgstr "Staafdiagram van dagelijkse verificaties"
+
+msgid "View full stats"
+msgstr "Volledige statistieken bekijken"
+
+msgid "You do not have permission to change these settings."
+msgstr "Je hebt geen toestemming om deze instellingen te wijzigen."
+
+msgid "Form settings saved."
+msgstr "Formulierinstellingen opgeslagen."
+
+msgid "Protected Gravity Forms"
+msgstr "Beschermde Gravity Forms"
+
+msgid "All forms"
+msgstr "Alle formulieren"
+
+msgid "Only the forms selected below"
+msgstr "Alleen de hieronder geselecteerde formulieren"
+
+msgid "Save forms"
+msgstr "Formulieren opslaan"

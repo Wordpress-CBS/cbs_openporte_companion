@@ -1,0 +1,48 @@
+.gform_wrapper .cb-openporte-companion-gf-widget:not(.cb-openporte-companion-gf-widget--visible) {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px !important;
+  max-height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 !important;
+  pointer-events: none;
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.gform_wrapper .cb-openporte-companion-gf-widget:not(.cb-openporte-companion-gf-widget--visible) .altcha-widget-wrap,
+.gform_wrapper .cb-openporte-companion-gf-widget:not(.cb-openporte-companion-gf-widget--visible) altcha-widget {
+  display: block;
+  max-height: 1px;
+  overflow: hidden;
+}
+
+.gform_wrapper .cb-openporte-companion-gf-widget--visible {
+  clip: auto;
+  height: auto;
+  margin: 0 0 0.75rem !important;
+  max-height: none;
+  opacity: 1;
+  overflow: visible;
+  pointer-events: auto;
+  position: static;
+  visibility: visible;
+  white-space: normal;
+  width: auto;
+}
+
+.gform_wrapper .cb-openporte-companion-gf-widget .altcha-widget-wrap {
+  margin: 0;
+}
+
+.gform_wrapper .gform-footer,
+.gform_wrapper .gform_page_footer,
+.gform_wrapper .gform-footer .gform_button,
+.gform_wrapper .gform_page_footer .gform_button {
+  position: relative;
+  visibility: visible;
+}

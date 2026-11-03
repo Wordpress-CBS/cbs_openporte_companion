@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Code Blauw OpenPorte Companion 1.4.0\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: cb_openporte_companion\n"
+
+msgid "Could not verify you are not a robot. Please complete the check and try again."
+msgstr "Could not verify you are not a robot. Please complete the check and try again."
+
+msgid "Verification"
+msgstr "Verification"
+
+msgid "Code Blauw OpenPorte Companion requires the OpenPorte plugin to be installed and active."
+msgstr "Code Blauw OpenPorte Companion requires the OpenPorte plugin to be installed and active."
+
+msgid "OpenPorte verification stats"
+msgstr "OpenPorte verification stats"
+
+msgid "OpenPorte Stats"
+msgstr "OpenPorte Stats"
+
+msgid "Stats"
+msgstr "Stats"
+
+msgid "OpenPorte verifications"
+msgstr "OpenPorte verifications"
+
+msgid "You do not have permission to reset stats."
+msgstr "You do not have permission to reset stats."
+
+msgid "Stats were reset."
+msgstr "Stats were reset."
+
+msgid "Counts every local OpenPorte verify() on this site (forms, login, comments, etc.). OpenPorte itself has no built-in analytics dashboard."
+msgstr "Counts every local OpenPorte verify() on this site (forms, login, comments, etc.). OpenPorte itself has no built-in analytics dashboard."
+
+msgid "Reset all stats"
+msgstr "Reset all stats"
+
+msgid "Reset all verification stats?"
+msgstr "Reset all verification stats?"
+
+msgid "Passed"
+msgstr "Passed"
+
+msgid "Failed"
+msgstr "Failed"
+
+msgid "Pass rate"
+msgstr "Pass rate"
+
+msgid "Last 14 days"
+msgstr "Last 14 days"
+
+msgid "Last 7 days"
+msgstr "Last 7 days"
+
+msgid "Bar chart of daily verifications"
+msgstr "Bar chart of daily verifications"
+
+msgid "View full stats"
+msgstr "View full stats"
+
+msgid "You do not have permission to change these settings."
+msgstr "You do not have permission to change these settings."
+
+msgid "Form settings saved."
+msgstr "Form settings saved."
+
+msgid "Protected Gravity Forms"
+msgstr "Protected Gravity Forms"
+
+msgid "All forms"
+msgstr "All forms"
+
+msgid "Only the forms selected below"
+msgstr "Only the forms selected below"
+
+msgid "Save forms"
+msgstr "Save forms"
