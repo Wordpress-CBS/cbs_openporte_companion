@@ -81,3 +81,196 @@ msgstr "Only the forms selected below"
 
 msgid "Save forms"
 msgstr "Save forms"
+
+#, php-format
+msgid "Code Blauw OpenPorte Companion is not compatible with the installed OpenPorte version (%s). Gravity Forms auto-protection is disabled until the companion is updated. Missing:"
+msgstr "Code Blauw OpenPorte Companion is not compatible with the installed OpenPorte version (%s). Gravity Forms auto-protection is disabled until the companion is updated. Missing:"
+
+#, php-format
+msgid "OpenPorte %1$s is newer than the version Code Blauw OpenPorte Companion was tested with (%2$s). Please check that Gravity Forms protection still works."
+msgstr "OpenPorte %1$s is newer than the version Code Blauw OpenPorte Companion was tested with (%2$s). Please check that Gravity Forms protection still works."
+
+msgid "No token"
+msgstr "No token"
+
+msgid "Malformed token"
+msgstr "Malformed token"
+
+msgid "Expired token"
+msgstr "Expired token"
+
+msgid "Rejected (invalid or reused)"
+msgstr "Rejected (invalid or reused)"
+
+msgid "You do not have permission to clear the log."
+msgstr "You do not have permission to clear the log."
+
+msgid "When a form submission fails the anti-spam check, we store the time, the form, a shortened version of your IP address (the last part removed), a one-way pseudonymous code derived from your IP address, your browser's user agent and the page address. We use this only to detect and block abuse, and delete it automatically after 30 days."
+msgstr "When a form submission fails the anti-spam check, we store the time, the form, a shortened version of your IP address (the last part removed), a one-way pseudonymous code derived from your IP address, your browser's user agent and the page address. We use this only to detect and block abuse, and delete it automatically after 30 days."
+
+msgid "Failure log cleared."
+msgstr "Failure log cleared."
+
+msgid "No failed attempts logged."
+msgstr "No failed attempts logged."
+
+msgid "Failed attempts"
+msgstr "Failed attempts"
+
+msgid "IP addresses are stored shortened (last part removed). \"Source\" is a pseudonymous code of the full IP, so repeat attempts from one address can be grouped without storing it. Entries are deleted after 30 days."
+msgstr "IP addresses are stored shortened (last part removed). \"Source\" is a pseudonymous code of the full IP, so repeat attempts from one address can be grouped without storing it. Entries are deleted after 30 days."
+
+msgid "Top sources (last 7 days)"
+msgstr "Top sources (last 7 days)"
+
+msgid "IP (shortened)"
+msgstr "IP (shortened)"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Attempts"
+msgstr "Attempts"
+
+msgid "Last seen"
+msgstr "Last seen"
+
+msgid "Last user agent"
+msgstr "Last user agent"
+
+msgid "Top user agents (last 7 days)"
+msgstr "Top user agents (last 7 days)"
+
+msgid "User agent"
+msgstr "User agent"
+
+msgid "Sources"
+msgstr "Sources"
+
+msgid "Recent failures"
+msgstr "Recent failures"
+
+msgid "Time"
+msgstr "Time"
+
+msgid "Form"
+msgstr "Form"
+
+msgid "Reason"
+msgstr "Reason"
+
+msgid "Page"
+msgstr "Page"
+
+msgid "Clear failure log"
+msgstr "Clear failure log"
+
+msgid "Delete all logged failed attempts?"
+msgstr "Delete all logged failed attempts?"
+
+msgid "Auto-injects OpenPorte on Gravity Forms, enables GF/CF7 integrations by default, and logs verification stats in WP admin."
+msgstr "Auto-injects OpenPorte on Gravity Forms, enables GF/CF7 integrations by default, and logs verification stats in WP admin."
+
+msgid "Visit Altcha.org"
+msgstr "Visit Altcha.org"
+
+msgid "Verification expired. Try again."
+msgstr "Verification expired. Try again."
+
+msgid "Loading..."
+msgstr "Loading..."
+
+msgid "Reload"
+msgstr "Reload"
+
+msgid "Verification required!"
+msgstr "Verification required!"
+
+msgid "Verify"
+msgstr "Verify"
+
+#, php-format
+msgid "%1$s — %2$d passed, %3$d failed"
+msgstr "%1$s — %2$d passed, %3$d failed"
+
+msgid "Code Blauw OpenPorte Companion"
+msgstr "Code Blauw OpenPorte Companion"
+
+msgid "https://code-blauw.nl"
+msgstr "https://code-blauw.nl"
+
+msgid "Code Blauw"
+msgstr "Code Blauw"
+
+msgid "Other"
+msgstr "Other"
+
+msgid "Token already used"
+msgstr "Token already used"
+
+msgid "Too many attempts from this IP"
+msgstr "Too many attempts from this IP"
+
+msgid "Too many submissions from your connection. Please try again later."
+msgstr "Too many submissions from your connection. Please try again later."
+
+msgid "Email: disposable address"
+msgstr "Email: disposable address"
+
+msgid "Email: domain cannot receive mail"
+msgstr "Email: domain cannot receive mail"
+
+msgid "Email: blocked domain extension"
+msgstr "Email: blocked domain extension"
+
+msgid "Email: on blocklist"
+msgstr "Email: on blocklist"
+
+msgid "Email: typo in domain"
+msgstr "Email: typo in domain"
+
+msgid "Email check"
+msgstr "Email check"
+
+msgid "Checks the email fields of the protected Gravity Forms. Rejected addresses show up in the failure log."
+msgstr "Checks the email fields of the protected Gravity Forms. Rejected addresses show up in the failure log."
+
+msgid "Block disposable / throwaway email providers"
+msgstr "Block disposable / throwaway email providers"
+
+msgid "Block domains that cannot receive email (DNS check)"
+msgstr "Block domains that cannot receive email (DNS check)"
+
+msgid "Suggest corrections for common typos (gmial.com, hotmial.com, zigo.nl …)"
+msgstr "Suggest corrections for common typos (gmial.com, hotmial.com, zigo.nl …)"
+
+msgid "Blocked domain extensions"
+msgstr "Blocked domain extensions"
+
+msgid "Without the dot, separated by spaces or new lines. Defaults are extensions that are mostly used for spam."
+msgstr "Without the dot, separated by spaces or new lines. Defaults are extensions that are mostly used for spam."
+
+msgid "Blocked domains / addresses"
+msgstr "Blocked domains / addresses"
+
+msgid "One per line. A domain also blocks its subdomains."
+msgstr "One per line. A domain also blocks its subdomains."
+
+msgid "Always allowed domains / addresses"
+msgstr "Always allowed domains / addresses"
+
+msgid "Skips all email checks, e.g. for a customer whose domain is wrongly flagged."
+msgstr "Skips all email checks, e.g. for a customer whose domain is wrongly flagged."
+
+msgid "Save email check"
+msgstr "Save email check"
+
+msgid "Email check saved."
+msgstr "Email check saved."
+
+#, php-format
+msgid "Did you mean %s?"
+msgstr "Did you mean %s?"
+
+msgid "Please use a valid, permanent email address."
+msgstr "Please use a valid, permanent email address."

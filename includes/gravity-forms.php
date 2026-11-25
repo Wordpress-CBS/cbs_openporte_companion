@@ -27,7 +27,7 @@ final class CB_OpenPorte_Companion_Gravity_Forms
         ];
     }
 
-    private static function isFormEnabled(int $formId): bool
+    public static function isFormEnabled(int $formId): bool
     {
         $settings = self::formSettings();
 
@@ -36,10 +36,37 @@ final class CB_OpenPorte_Companion_Gravity_Forms
 
     public static function init(): void
     {
-        add_action('gform_before_fields', [self::class, 'renderStealthWidget'], 5, 3);
-        add_filter('gform_field_validation', [self::class, 'validateOpenPorteField'], 10, 4);
+        add_filter('gform_form_tag', [self::class, 'appendStealthWidget'], 10, 2);
+        // Form-level, so it runs for every submission — a per-field hook is
+        // skipped when that field is hidden by conditional logic.
+        add_filter('gform_validation', [self::class, 'validateSubmission'], 20, 2);
+        add_filter('gform_validation_message', [self::class, 'validationMessage'], 10, 2);
         add_filter('openporte_widget_attrs', [self::class, 'stealthWidgetAttrs'], 10, 4);
         add_action('gform_enqueue_scripts', [self::class, 'enqueueFrontAssets'], 10, 2);
+        add_filter('openporte_replay_limit', [self::class, 'replayLimit'], 10, 3);
+    }
+
+    /** OpenPorte surface name for submissions verified by this plugin. */
+    public const SURFACE = 'gravityforms';
+
+    /**
+     * One use per solved token on Gravity Forms. GF re-renders the form (with a
+     * fresh widget) after every failed submit, so legitimate visitors never need
+     * a second use; OpenPorte's site-wide default (5) only helps replay bots.
+     *
+     * @param mixed $limit
+     * @param mixed $context
+     * @param mixed $surface
+     *
+     * @return mixed
+     */
+    public static function replayLimit($limit, $context = '', $surface = '')
+    {
+        if ($surface !== self::SURFACE) {
+            return $limit;
+        }
+
+        return (int) apply_filters('cb_openporte_companion_gf_replay_limit', 1);
     }
 
     public static function verificationFailedMessage(): string
@@ -76,16 +103,18 @@ final class CB_OpenPorte_Companion_Gravity_Forms
     }
 
     /**
+     * Appends the widget right after the opening <form> tag, so it is the first
+     * element inside the form and its `altcha` input is submitted with it.
+     *
      * @param array<string, mixed> $form
-     * @param mixed                $field_values
      */
-    public static function renderStealthWidget(array $form, int $current_page, $field_values): void
+    public static function appendStealthWidget(string $formTag, array $form): string
     {
-        if (! self::shouldAutoInject($form) || ! self::isLastFormPage($form, $current_page)) {
-            return;
+        if (! self::shouldAutoInject($form) || ! self::isLastFormPage($form, self::currentPage($form))) {
+            return $formTag;
         }
 
-        echo self::getWidgetMarkup($form); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses in getWidgetMarkup
+        return $formTag . self::getWidgetMarkup($form); // kses in getWidgetMarkup
     }
 
     /**
@@ -93,15 +122,11 @@ final class CB_OpenPorte_Companion_Gravity_Forms
      */
     private static function getWidgetMarkup(array $form): string
     {
-        $plugin = OpenPortePlugin::$instance;
-        $mode = $plugin->get_integration_gravityforms();
+        $mode = CB_OpenPorte_Companion_OpenPorte::gravityFormsMode();
 
         self::$injectingStealthWidget = self::usesStealthInject($form);
 
-        $widget = wp_kses(
-            $plugin->render_widget($mode, true),
-            OpenPortePlugin::$html_espace_allowed_tags
-        );
+        $widget = CB_OpenPorte_Companion_OpenPorte::renderWidget($mode);
 
         self::$injectingStealthWidget = false;
 
@@ -136,64 +161,126 @@ final class CB_OpenPorte_Companion_Gravity_Forms
         return $attrs;
     }
 
+    /** @var array<int, string> Form ID => message for failures with no visible field to attach to. */
+    private static array $formLevelErrors = [];
+
     /**
-     * @param array{is_valid?: bool, message?: string} $result
-     * @param mixed                                      $value
-     * @param array<string, mixed>                       $form
-     * @param GF_Field                                   $field
+     * @param array{is_valid: bool, form: array<string, mixed>} $validation
+     * @param mixed                                             $context
      *
-     * @return array{is_valid?: bool, message?: string}
+     * @return array{is_valid: bool, form: array<string, mixed>}
      */
-    public static function validateOpenPorteField(array $result, $value, array $form, $field): array
+    public static function validateSubmission(array $validation, $context = ''): array
     {
-        if (! self::shouldAutoInject($form) || ! self::isOpenPorteValidationField($form, $field)) {
-            return $result;
+        $form = $validation['form'];
+
+        if (! self::shouldAutoInject($form)) {
+            return $validation;
         }
 
+        // Next/Previous on a multi-page form creates no entry; check the final submit only.
         if (! class_exists('GFFormDisplay') || ! GFFormDisplay::is_last_page($form)) {
-            return $result;
+            return $validation;
         }
 
-        $submittedFormId = function_exists('rgpost') ? absint(rgpost('gform_submit')) : 0;
-
-        if ($submittedFormId > 0 && $submittedFormId !== (int) $form['id']) {
-            return $result;
-        }
-
-        $payload = isset($_POST['altcha'])
-            ? trim(sanitize_text_field(wp_unslash((string) $_POST['altcha'])))
+        $formId = (int) $form['id'];
+        $payload = isset($_POST['altcha']) && is_string($_POST['altcha']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            ? trim(sanitize_text_field(wp_unslash($_POST['altcha']))) // phpcs:ignore WordPress.Security.NonceVerification.Missing
             : '';
 
-        if (OpenPortePlugin::$instance->verify($payload) !== false) {
-            return $result;
+        if (CB_OpenPorte_Companion_Guard::isRateLimited()) {
+            CB_OpenPorte_Companion_Failure_Log::record([
+                'surface' => self::SURFACE,
+                'form_id' => $formId,
+                'reason' => CB_OpenPorte_Companion_Failure_Log::REASON_RATE_LIMITED,
+            ]);
+
+            return self::fail($validation, self::rateLimitedMessage());
         }
 
-        self::markRevealWidget((int) $form['id']);
-        $result['is_valid'] = false;
-        $result['message'] = self::verificationFailedMessage();
+        CB_OpenPorte_Companion_Failure_Log::setContext(self::SURFACE, $formId, $payload);
+        $verified = CB_OpenPorte_Companion_OpenPorte::verify($payload, self::SURFACE);
+        CB_OpenPorte_Companion_Failure_Log::clearContext();
 
-        return $result;
+        if ($verified && ! CB_OpenPorte_Companion_Guard::claimToken($payload)) {
+            $verified = false;
+            CB_OpenPorte_Companion_Failure_Log::record([
+                'surface' => self::SURFACE,
+                'form_id' => $formId,
+                'reason' => CB_OpenPorte_Companion_Failure_Log::REASON_REUSED,
+            ]);
+        }
+
+        if (! $verified) {
+            CB_OpenPorte_Companion_Guard::recordFailure();
+            self::markRevealWidget($formId);
+
+            return self::fail($validation, self::verificationFailedMessage());
+        }
+
+        if (! empty($validation['is_valid'])) {
+            CB_OpenPorte_Companion_Guard::recordSubmission();
+        }
+
+        return $validation;
     }
 
-    /**
-     * @param array<string, mixed> $form
-     */
-    private static function isOpenPorteValidationField(array $form, $field): bool
+    public static function rateLimitedMessage(): string
     {
-        if (! is_object($field) || ! isset($field->id)) {
-            return false;
-        }
-
-        $carrierFieldId = self::validationCarrierFieldId($form);
-
-        return $carrierFieldId !== null && (int) $field->id === $carrierFieldId;
+        return __('Too many submissions from your connection. Please try again later.', 'cb_openporte_companion');
     }
 
     /**
-     * Existing form field that carries OpenPorte validation errors (no synthetic fields).
+     * Mark the submission invalid and show the message on a visible field of
+     * the last page (email first); without one, show it above the form.
      *
+     * @param array{is_valid: bool, form: array<string, mixed>} $validation
+     *
+     * @return array{is_valid: bool, form: array<string, mixed>}
+     */
+    private static function fail(array $validation, string $message): array
+    {
+        $validation['is_valid'] = false;
+        $form = $validation['form'];
+        $carrierId = self::validationCarrierFieldId($form);
+        $attached = false;
+
+        if ($carrierId !== null) {
+            foreach ($form['fields'] as $field) {
+                if (is_object($field) && (int) $field->id === $carrierId) {
+                    $field->failed_validation = true;
+                    $field->validation_message = $message;
+                    $attached = true;
+                    break;
+                }
+            }
+        }
+
+        if (! $attached) {
+            self::$formLevelErrors[(int) $form['id']] = $message;
+        }
+
+        $validation['form'] = $form;
+
+        return $validation;
+    }
+
+    /**
+     * @param string               $message
      * @param array<string, mixed> $form
      */
+    public static function validationMessage($message, $form): string
+    {
+        $formId = is_array($form) ? (int) ($form['id'] ?? 0) : 0;
+
+        if (! isset(self::$formLevelErrors[$formId])) {
+            return (string) $message;
+        }
+
+        return (string) $message . '<div class="gform_validation_errors cb-openporte-companion-gf-error" role="alert"><p>'
+            . esc_html(self::$formLevelErrors[$formId]) . '</p></div>';
+    }
+
     private static function validationCarrierFieldId(array $form): ?int
     {
         $filtered = apply_filters('cb_openporte_companion_gf_validation_field_id', null, $form);
@@ -206,7 +293,7 @@ final class CB_OpenPorte_Companion_Gravity_Forms
             return null;
         }
 
-        $lastPage = class_exists('GFCommon') ? (int) GFCommon::get_max_page_number($form) : 1;
+        $lastPage = self::maxPage($form);
         $fallbackId = null;
 
         foreach ($form['fields'] as $formField) {
@@ -218,7 +305,16 @@ final class CB_OpenPorte_Companion_Gravity_Forms
                 continue;
             }
 
-            if (in_array($formField->type, ['hidden', 'html', 'section', 'page'], true)) {
+            if (in_array($formField->type, ['hidden', 'html', 'section', 'page', 'captcha', 'altcha'], true)) {
+                continue;
+            }
+
+            // Only used to place the error message: skip fields the visitor can't see.
+            if (! empty($formField->visibility) && $formField->visibility !== 'visible') {
+                continue;
+            }
+
+            if (class_exists('GFFormsModel') && GFFormsModel::is_field_hidden($form, $formField, [])) {
                 continue;
             }
 
@@ -239,11 +335,33 @@ final class CB_OpenPorte_Companion_Gravity_Forms
      */
     private static function isLastFormPage(array $form, int $current_page): bool
     {
-        if (! class_exists('GFCommon')) {
-            return true;
+        return $current_page >= self::maxPage($form);
+    }
+
+    /**
+     * GF returns 0 for single-page forms; normalise to 1.
+     *
+     * @param array<string, mixed> $form
+     */
+    private static function maxPage(array $form): int
+    {
+        if (! class_exists('GFFormDisplay') || ! method_exists('GFFormDisplay', 'get_max_page_number')) {
+            return 1;
         }
 
-        return $current_page === (int) GFCommon::get_max_page_number($form);
+        return max(1, (int) GFFormDisplay::get_max_page_number($form));
+    }
+
+    /**
+     * @param array<string, mixed> $form
+     */
+    private static function currentPage(array $form): int
+    {
+        if (! class_exists('GFFormDisplay') || ! method_exists('GFFormDisplay', 'get_current_page')) {
+            return 1;
+        }
+
+        return max(1, (int) GFFormDisplay::get_current_page((int) $form['id']));
     }
 
     private static function shouldRevealWidget(int $formId): bool
@@ -258,14 +376,11 @@ final class CB_OpenPorte_Companion_Gravity_Forms
 
     private static function shouldAutoInject(array $form): bool
     {
-        if (! class_exists('GFForms') || ! class_exists('OpenPortePlugin')) {
+        if (! class_exists('GFForms') || ! CB_OpenPorte_Companion_OpenPorte::isCompatible()) {
             return false;
         }
 
-        $plugin = OpenPortePlugin::$instance;
-        $integration = $plugin->get_integration_gravityforms();
-
-        if (empty($integration)) {
+        if (empty(CB_OpenPorte_Companion_OpenPorte::gravityFormsMode())) {
             return false;
         }
 

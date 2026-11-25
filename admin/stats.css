@@ -132,3 +132,14 @@
   margin: 0.75rem 0 0;
   text-align: right;
 }
+
+.cb-openporte-companion-log {
+  margin-bottom: 1.5rem;
+  max-width: 100%;
+}
+
+.cb-openporte-companion-log__ua {
+  font-size: 12px;
+  max-width: 28rem;
+  word-break: break-word;
+}

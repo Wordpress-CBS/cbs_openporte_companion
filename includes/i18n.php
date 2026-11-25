@@ -36,3 +36,37 @@ function cb_openporte_companion_plugin_locale(string $locale, string $domain): s
         default => $locale,
     };
 }
+
+/**
+ * OpenPorte translates only part of the widget's strings; the rest would show
+ * the widget's built-in English (e.g. "Verification expired. Try again." when a
+ * stealth widget is revealed after expiry). Fill only the keys OpenPorte leaves
+ * empty, so its own translations stay in charge.
+ *
+ * @param mixed $translations
+ *
+ * @return mixed
+ */
+function cb_openporte_companion_widget_translations($translations)
+{
+    if (! is_array($translations)) {
+        return $translations;
+    }
+
+    $extra = [
+        'ariaLinkLabel' => __('Visit Altcha.org', 'cb_openporte_companion'),
+        'expired' => __('Verification expired. Try again.', 'cb_openporte_companion'),
+        'loading' => __('Loading...', 'cb_openporte_companion'),
+        'reload' => __('Reload', 'cb_openporte_companion'),
+        'verificationRequired' => __('Verification required!', 'cb_openporte_companion'),
+        'verify' => __('Verify', 'cb_openporte_companion'),
+    ];
+
+    foreach ($extra as $key => $value) {
+        if (empty($translations[$key])) {
+            $translations[$key] = $value;
+        }
+    }
+
+    return $translations;
+}

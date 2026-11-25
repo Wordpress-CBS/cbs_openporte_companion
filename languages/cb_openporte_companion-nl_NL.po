@@ -81,3 +81,196 @@ msgstr "Alleen de hieronder geselecteerde formulieren"
 
 msgid "Save forms"
 msgstr "Formulieren opslaan"
+
+#, php-format
+msgid "Code Blauw OpenPorte Companion is not compatible with the installed OpenPorte version (%s). Gravity Forms auto-protection is disabled until the companion is updated. Missing:"
+msgstr "Code Blauw OpenPorte Companion is niet compatibel met de geïnstalleerde OpenPorte-versie (%s). Automatische Gravity Forms-beveiliging staat uit totdat de companion is bijgewerkt. Ontbreekt:"
+
+#, php-format
+msgid "OpenPorte %1$s is newer than the version Code Blauw OpenPorte Companion was tested with (%2$s). Please check that Gravity Forms protection still works."
+msgstr "OpenPorte %1$s is nieuwer dan de versie waarmee Code Blauw OpenPorte Companion is getest (%2$s). Controleer of de Gravity Forms-beveiliging nog werkt."
+
+msgid "No token"
+msgstr "Geen token"
+
+msgid "Malformed token"
+msgstr "Ongeldig token"
+
+msgid "Expired token"
+msgstr "Verlopen token"
+
+msgid "Rejected (invalid or reused)"
+msgstr "Geweigerd (ongeldig of hergebruikt)"
+
+msgid "You do not have permission to clear the log."
+msgstr "Je hebt geen toestemming om het logboek te wissen."
+
+msgid "When a form submission fails the anti-spam check, we store the time, the form, a shortened version of your IP address (the last part removed), a one-way pseudonymous code derived from your IP address, your browser's user agent and the page address. We use this only to detect and block abuse, and delete it automatically after 30 days."
+msgstr "Als een formulierinzending de anti-spamcontrole niet doorstaat, slaan we het tijdstip, het formulier, een ingekorte versie van je IP-adres (laatste deel verwijderd), een niet-herleidbare pseudoniemcode op basis van je IP-adres, de user agent van je browser en het paginaadres op. We gebruiken dit alleen om misbruik op te sporen en te blokkeren, en verwijderen het automatisch na 30 dagen."
+
+msgid "Failure log cleared."
+msgstr "Logboek met mislukte pogingen gewist."
+
+msgid "No failed attempts logged."
+msgstr "Geen mislukte pogingen gelogd."
+
+msgid "Failed attempts"
+msgstr "Mislukte pogingen"
+
+msgid "IP addresses are stored shortened (last part removed). \"Source\" is a pseudonymous code of the full IP, so repeat attempts from one address can be grouped without storing it. Entries are deleted after 30 days."
+msgstr "IP-adressen worden ingekort opgeslagen (laatste deel verwijderd). \"Bron\" is een pseudoniemcode van het volledige IP-adres, zodat herhaalde pogingen van één adres gegroepeerd kunnen worden zonder het op te slaan. Regels worden na 30 dagen verwijderd."
+
+msgid "Top sources (last 7 days)"
+msgstr "Meeste pogingen per bron (laatste 7 dagen)"
+
+msgid "IP (shortened)"
+msgstr "IP (ingekort)"
+
+msgid "Source"
+msgstr "Bron"
+
+msgid "Attempts"
+msgstr "Pogingen"
+
+msgid "Last seen"
+msgstr "Laatst gezien"
+
+msgid "Last user agent"
+msgstr "Laatste user agent"
+
+msgid "Top user agents (last 7 days)"
+msgstr "Meest voorkomende user agents (laatste 7 dagen)"
+
+msgid "User agent"
+msgstr "User agent"
+
+msgid "Sources"
+msgstr "Bronnen"
+
+msgid "Recent failures"
+msgstr "Recente mislukte pogingen"
+
+msgid "Time"
+msgstr "Tijdstip"
+
+msgid "Form"
+msgstr "Formulier"
+
+msgid "Reason"
+msgstr "Reden"
+
+msgid "Page"
+msgstr "Pagina"
+
+msgid "Clear failure log"
+msgstr "Logboek wissen"
+
+msgid "Delete all logged failed attempts?"
+msgstr "Alle gelogde mislukte pogingen verwijderen?"
+
+msgid "Auto-injects OpenPorte on Gravity Forms, enables GF/CF7 integrations by default, and logs verification stats in WP admin."
+msgstr "Voegt OpenPorte automatisch toe aan Gravity Forms, zet de GF/CF7-integraties standaard aan en houdt verificatiestatistieken bij in WP-admin."
+
+msgid "Visit Altcha.org"
+msgstr "Bezoek Altcha.org"
+
+msgid "Verification expired. Try again."
+msgstr "Verificatie verlopen. Probeer het opnieuw."
+
+msgid "Loading..."
+msgstr "Laden..."
+
+msgid "Reload"
+msgstr "Opnieuw laden"
+
+msgid "Verification required!"
+msgstr "Verificatie vereist!"
+
+msgid "Verify"
+msgstr "Verifiëren"
+
+#, php-format
+msgid "%1$s — %2$d passed, %3$d failed"
+msgstr "%1$s — %2$d geslaagd, %3$d mislukt"
+
+msgid "Code Blauw OpenPorte Companion"
+msgstr "Code Blauw OpenPorte Companion"
+
+msgid "https://code-blauw.nl"
+msgstr "https://code-blauw.nl"
+
+msgid "Code Blauw"
+msgstr "Code Blauw"
+
+msgid "Other"
+msgstr "Overig"
+
+msgid "Token already used"
+msgstr "Token al gebruikt"
+
+msgid "Too many attempts from this IP"
+msgstr "Te veel pogingen vanaf dit IP-adres"
+
+msgid "Too many submissions from your connection. Please try again later."
+msgstr "Te veel inzendingen vanaf je verbinding. Probeer het later opnieuw."
+
+msgid "Email: disposable address"
+msgstr "E-mail: wegwerpadres"
+
+msgid "Email: domain cannot receive mail"
+msgstr "E-mail: domein kan geen e-mail ontvangen"
+
+msgid "Email: blocked domain extension"
+msgstr "E-mail: geblokkeerde domeinextensie"
+
+msgid "Email: on blocklist"
+msgstr "E-mail: op blokkeerlijst"
+
+msgid "Email: typo in domain"
+msgstr "E-mail: typfout in domein"
+
+msgid "Email check"
+msgstr "E-mailcontrole"
+
+msgid "Checks the email fields of the protected Gravity Forms. Rejected addresses show up in the failure log."
+msgstr "Controleert de e-mailvelden van de beschermde Gravity Forms. Geweigerde adressen verschijnen in het logboek met mislukte pogingen."
+
+msgid "Block disposable / throwaway email providers"
+msgstr "Wegwerp-e-mailproviders blokkeren"
+
+msgid "Block domains that cannot receive email (DNS check)"
+msgstr "Domeinen blokkeren die geen e-mail kunnen ontvangen (DNS-controle)"
+
+msgid "Suggest corrections for common typos (gmial.com, hotmial.com, zigo.nl …)"
+msgstr "Correcties voorstellen bij veelvoorkomende typfouten (gmial.com, hotmial.com, zigo.nl …)"
+
+msgid "Blocked domain extensions"
+msgstr "Geblokkeerde domeinextensies"
+
+msgid "Without the dot, separated by spaces or new lines. Defaults are extensions that are mostly used for spam."
+msgstr "Zonder punt, gescheiden door spaties of nieuwe regels. De standaardlijst bevat extensies die vooral voor spam worden gebruikt."
+
+msgid "Blocked domains / addresses"
+msgstr "Geblokkeerde domeinen / adressen"
+
+msgid "One per line. A domain also blocks its subdomains."
+msgstr "Eén per regel. Een domein blokkeert ook de subdomeinen."
+
+msgid "Always allowed domains / addresses"
+msgstr "Altijd toegestane domeinen / adressen"
+
+msgid "Skips all email checks, e.g. for a customer whose domain is wrongly flagged."
+msgstr "Slaat alle e-mailcontroles over, bijvoorbeeld voor een klant van wie het domein onterecht wordt geblokkeerd."
+
+msgid "Save email check"
+msgstr "E-mailcontrole opslaan"
+
+msgid "Email check saved."
+msgstr "E-mailcontrole opgeslagen."
+
+#, php-format
+msgid "Did you mean %s?"
+msgstr "Bedoelde je %s?"
+
+msgid "Please use a valid, permanent email address."
+msgstr "Gebruik een geldig, permanent e-mailadres."
