@@ -15,7 +15,10 @@ final class CB_OpenPorte_Companion_Gravity_Forms
 
     public const FORMS_OPTION_KEY = 'cb_openporte_companion_gf_forms';
 
-    /** @return array{mode: 'all'|'selected', ids: list<int>} */
+    /** @var array<int, string> Form ID => reason, for submissions to store as spam instead of rejecting. */
+    private static array $spamFlags = [];
+
+    /** @return array{mode: 'all'|'selected', ids: list<int>, spam_mode: bool} */
     public static function formSettings(): array
     {
         $stored = get_option(self::FORMS_OPTION_KEY, []);
@@ -24,7 +27,55 @@ final class CB_OpenPorte_Companion_Gravity_Forms
         return [
             'mode' => ($stored['mode'] ?? 'all') === 'selected' ? 'selected' : 'all',
             'ids' => array_values(array_map('intval', (array) ($stored['ids'] ?? []))),
+            'spam_mode' => (bool) ($stored['spam_mode'] ?? false),
         ];
+    }
+
+    /**
+     * Spam mode (opt-in, off by default): a submission that fails a check is saved in Gravity Forms' spam
+     * folder (no notifications, no feeds) instead of being rejected, so blocked
+     * entries can be reviewed. The visitor sees the normal confirmation.
+     */
+    public static function spamMode(): bool
+    {
+        return (bool) apply_filters('cb_openporte_companion_gf_spam_mode', self::formSettings()['spam_mode']);
+    }
+
+    /**
+     * Flag the current submission as spam when spam mode is on.
+     *
+     * @return bool True when flagged (the caller should then not reject it).
+     */
+    public static function flagAsSpam(int $formId, string $reason): bool
+    {
+        if (! self::spamMode()) {
+            return false;
+        }
+
+        self::$spamFlags[$formId] ??= $reason;
+
+        return true;
+    }
+
+    /**
+     * @param mixed                $isSpam
+     * @param array<string, mixed> $form
+     *
+     * @return mixed
+     */
+    public static function markEntryAsSpam($isSpam, $form = [])
+    {
+        $formId = is_array($form) ? (int) ($form['id'] ?? 0) : 0;
+
+        if (! isset(self::$spamFlags[$formId])) {
+            return $isSpam;
+        }
+
+        if (class_exists('GFCommon') && method_exists('GFCommon', 'set_spam_filter')) {
+            GFCommon::set_spam_filter($formId, 'OpenPorte Companion', self::$spamFlags[$formId]);
+        }
+
+        return true;
     }
 
     public static function isFormEnabled(int $formId): bool
@@ -40,6 +91,7 @@ final class CB_OpenPorte_Companion_Gravity_Forms
         // Form-level, so it runs for every submission — a per-field hook is
         // skipped when that field is hidden by conditional logic.
         add_filter('gform_validation', [self::class, 'validateSubmission'], 20, 2);
+        add_filter('gform_entry_is_spam', [self::class, 'markEntryAsSpam'], 10, 2);
         add_filter('gform_validation_message', [self::class, 'validationMessage'], 10, 2);
         add_filter('openporte_widget_attrs', [self::class, 'stealthWidgetAttrs'], 10, 4);
         add_action('gform_enqueue_scripts', [self::class, 'enqueueFrontAssets'], 10, 2);
@@ -82,6 +134,13 @@ final class CB_OpenPorte_Companion_Gravity_Forms
      */
     public static function enqueueFrontAssets(array $form, bool $is_ajax): void
     {
+        if (! self::shouldAutoInject($form)) {
+            return;
+        }
+
+        // Needed even when this page shows no widget yet (multi-page AJAX forms).
+        CB_OpenPorte_Companion_OpenPorte::enqueueWidgetAssets();
+
         if (! self::usesStealthInject($form)) {
             return;
         }
@@ -198,12 +257,14 @@ final class CB_OpenPorte_Companion_Gravity_Forms
             return self::fail($validation, self::rateLimitedMessage());
         }
 
+        $reason = CB_OpenPorte_Companion_Failure_Log::classify($payload);
         CB_OpenPorte_Companion_Failure_Log::setContext(self::SURFACE, $formId, $payload);
         $verified = CB_OpenPorte_Companion_OpenPorte::verify($payload, self::SURFACE);
         CB_OpenPorte_Companion_Failure_Log::clearContext();
 
         if ($verified && ! CB_OpenPorte_Companion_Guard::claimToken($payload)) {
             $verified = false;
+            $reason = CB_OpenPorte_Companion_Failure_Log::REASON_REUSED;
             CB_OpenPorte_Companion_Failure_Log::record([
                 'surface' => self::SURFACE,
                 'form_id' => $formId,
@@ -213,6 +274,16 @@ final class CB_OpenPorte_Companion_Gravity_Forms
 
         if (! $verified) {
             CB_OpenPorte_Companion_Guard::recordFailure();
+
+            // Volume protection above stays a hard stop; this one is stored for review.
+            if (self::flagAsSpam($formId, sprintf(
+                /* translators: %s: reason label */
+                __('Anti-spam check failed (%s)', 'cb_openporte_companion'),
+                CB_OpenPorte_Companion_Failure_Log::reasonLabel($reason)
+            ))) {
+                return $validation;
+            }
+
             self::markRevealWidget($formId);
 
             return self::fail($validation, self::verificationFailedMessage());

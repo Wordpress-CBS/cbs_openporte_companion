@@ -152,6 +152,18 @@ final class CB_OpenPorte_Companion_Email_Check
             CB_OpenPorte_Companion_Guard::recordFailure();
         }
 
+        // Spam mode (last page only): store the entry as spam instead of showing an error.
+        // Typos stay visible errors: those are honest visitors.
+        if ($verdict['reason'] !== 'email_typo'
+            && class_exists('GFFormDisplay') && GFFormDisplay::is_last_page($form)
+            && CB_OpenPorte_Companion_Gravity_Forms::flagAsSpam((int) $form['id'], sprintf(
+                /* translators: %s: reason label */
+                __('Email check failed (%s)', 'cb_openporte_companion'),
+                CB_OpenPorte_Companion_Failure_Log::reasonLabel($verdict['reason'])
+            ))) {
+            return $result;
+        }
+
         $result['is_valid'] = false;
         $result['message'] = $verdict['message'];
 

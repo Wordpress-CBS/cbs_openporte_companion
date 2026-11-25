@@ -46,30 +46,36 @@ add_action('plugins_loaded', 'cb_openporte_companion_bootstrap', 15);
 
 function cb_openporte_companion_bootstrap(): void
 {
-    if (! class_exists('OpenPortePlugin')) {
+    foreach (['openporte', 'stats', 'failure-log', 'guard', 'hardening', 'email-check', 'content-filter', 'gravity-forms'] as $file) {
+        require_once CB_OPENPORTE_COMPANION_PATH . 'includes/' . $file . '.php';
+    }
+
+    // These don't depend on OpenPorte, so they keep working if it is missing or incompatible.
+    CB_OpenPorte_Companion_Failure_Log::init();
+    CB_OpenPorte_Companion_Guard::init();
+    CB_OpenPorte_Companion_Hardening::init();
+
+    if (class_exists('GFForms')) {
+        CB_OpenPorte_Companion_Email_Check::init();
+        CB_OpenPorte_Companion_Content_Filter::init();
+    }
+
+    if (is_admin()) {
+        require_once CB_OPENPORTE_COMPANION_PATH . 'includes/admin-stats.php';
+        CB_OpenPorte_Companion_Admin_Stats::init();
+        add_action('admin_enqueue_scripts', 'cb_openporte_companion_admin_assets');
+    }
+
+    if (! CB_OpenPorte_Companion_OpenPorte::isActive()) {
         add_action('admin_notices', 'cb_openporte_companion_missing_openporte_notice');
 
         return;
     }
 
-    require_once CB_OPENPORTE_COMPANION_PATH . 'includes/openporte.php';
-    require_once CB_OPENPORTE_COMPANION_PATH . 'includes/stats.php';
-    require_once CB_OPENPORTE_COMPANION_PATH . 'includes/failure-log.php';
-    require_once CB_OPENPORTE_COMPANION_PATH . 'includes/guard.php';
-    require_once CB_OPENPORTE_COMPANION_PATH . 'includes/email-check.php';
-    require_once CB_OPENPORTE_COMPANION_PATH . 'includes/gravity-forms.php';
-
     CB_OpenPorte_Companion_Stats::init();
-    CB_OpenPorte_Companion_Failure_Log::init();
-    CB_OpenPorte_Companion_Guard::init();
 
-    // Independent of OpenPorte internals, so it keeps working if the compat gate trips.
-    if (class_exists('GFForms')) {
-        CB_OpenPorte_Companion_Email_Check::init();
-    }
-
-    // Only hook into Gravity Forms when every OpenPorte internal we rely on is present.
-    // Otherwise forms keep working (unprotected by the companion) and admins get a notice.
+    // Only hook the widget into Gravity Forms when every OpenPorte internal we rely on is present.
+    // Otherwise forms keep working (without the proof-of-work check) and admins get a notice.
     if (CB_OpenPorte_Companion_OpenPorte::isCompatible()) {
         CB_OpenPorte_Companion_Gravity_Forms::init();
     } else {
@@ -78,12 +84,6 @@ function cb_openporte_companion_bootstrap(): void
 
     if (CB_OpenPorte_Companion_OpenPorte::isNewerThanTested()) {
         add_action('admin_notices', 'cb_openporte_companion_untested_notice');
-    }
-
-    if (is_admin()) {
-        require_once CB_OPENPORTE_COMPANION_PATH . 'includes/admin-stats.php';
-        CB_OpenPorte_Companion_Admin_Stats::init();
-        add_action('admin_enqueue_scripts', 'cb_openporte_companion_admin_assets');
     }
 }
 

@@ -4,6 +4,7 @@ msgstr ""
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: cb_openporte_companion\n"
 
@@ -274,3 +275,131 @@ msgstr "Did you mean %s?"
 
 msgid "Please use a valid, permanent email address."
 msgstr "Please use a valid, permanent email address."
+
+msgid "Your message contains content that is not allowed."
+msgstr "Your message contains content that is not allowed."
+
+msgid "Please remove the links from your message."
+msgstr "Please remove the links from your message."
+
+msgid "Content: too many links"
+msgstr "Content: too many links"
+
+msgid "Content: blocked word"
+msgstr "Content: blocked word"
+
+msgid "Content: blocked script/alphabet"
+msgstr "Content: blocked script/alphabet"
+
+msgid "Cyrillic (Russian, Ukrainian, …)"
+msgstr "Cyrillic (Russian, Ukrainian, …)"
+
+msgid "Chinese, Japanese, Korean"
+msgstr "Chinese, Japanese, Korean"
+
+msgid "Arabic"
+msgstr "Arabic"
+
+msgid "Content filter"
+msgstr "Content filter"
+
+msgid "Optional, simple checks on the text fields of the protected Gravity Forms. Off by default."
+msgstr "Optional, simple checks on the text fields of the protected Gravity Forms. Off by default."
+
+msgid "Enable content filter"
+msgstr "Enable content filter"
+
+msgid "Maximum links per field"
+msgstr "Maximum links per field"
+
+msgid "0 = no links allowed. Website fields are not checked."
+msgstr "0 = no links allowed. Website fields are not checked."
+
+msgid "Block text in these scripts"
+msgstr "Block text in these scripts"
+
+msgid "Blocked words / phrases"
+msgstr "Blocked words / phrases"
+
+msgid "One per line, not case-sensitive, whole words only (e.g. \"casino\" does not block \"casinos\")."
+msgstr "One per line, not case-sensitive, whole words only (e.g. \"casino\" does not block \"casinos\")."
+
+msgid "Save content filter"
+msgstr "Save content filter"
+
+msgid "Content filter saved."
+msgstr "Content filter saved."
+
+#, php-format
+msgid "Please use at most %d link in your message."
+msgid_plural "Please use at most %d links in your message."
+msgstr[0] "Please use at most %d link in your message."
+msgstr[1] "Please use at most %d links in your message."
+
+msgid "Error:"
+msgstr "Error:"
+
+msgid "The username or password is incorrect."
+msgstr "The username or password is incorrect."
+
+msgid "Too many failed login attempts. Please try again in 15 minutes."
+msgstr "Too many failed login attempts. Please try again in 15 minutes."
+
+msgid "Comments are closed."
+msgstr "Comments are closed."
+
+msgid "Block XML-RPC"
+msgstr "Block XML-RPC"
+
+msgid "Stops password guessing via xmlrpc.php and pingback spam. Turn off only if you use the WordPress mobile app or Jetpack."
+msgstr "Stops password guessing via xmlrpc.php and pingback spam. Turn off only if you use the WordPress mobile app or Jetpack."
+
+msgid "Hide usernames"
+msgstr "Hide usernames"
+
+msgid "Blocks ?author=N scans, the public REST user list and the user sitemap, and makes login errors not reveal whether a username exists."
+msgstr "Blocks ?author=N scans, the public REST user list and the user sitemap, and makes login errors not reveal whether a username exists."
+
+msgid "Limit failed logins"
+msgstr "Limit failed logins"
+
+msgid "5 failed logins from one IP within 15 minutes locks that IP out of the login for 15 minutes."
+msgstr "5 failed logins from one IP within 15 minutes locks that IP out of the login for 15 minutes."
+
+msgid "Close comments site-wide"
+msgstr "Close comments site-wide"
+
+msgid "Closes comments and pingbacks everywhere and refuses direct posts to wp-comments-post.php. Only if the site does not use comments."
+msgstr "Closes comments and pingbacks everywhere and refuses direct posts to wp-comments-post.php. Only if the site does not use comments."
+
+msgid "Site hardening"
+msgstr "Site hardening"
+
+msgid "Closes the usual spam and abuse routes outside your forms."
+msgstr "Closes the usual spam and abuse routes outside your forms."
+
+msgid "Save site hardening"
+msgstr "Save site hardening"
+
+msgid "Site hardening saved."
+msgstr "Site hardening saved."
+
+#. translators: reason label
+msgid "Anti-spam check failed (%s)"
+msgstr "Anti-spam check failed (%s)"
+
+#. translators: reason label
+msgid "Email check failed (%s)"
+msgstr "Email check failed (%s)"
+
+#. translators: reason label
+msgid "Content filter (%s)"
+msgstr "Content filter (%s)"
+
+#. translators: reason label
+msgid "Store blocked submissions in the Gravity Forms spam folder instead of showing an error"
+msgstr "Store blocked submissions in the Gravity Forms spam folder instead of showing an error"
+
+#. translators: reason label
+msgid "Lets you review what was blocked. Visitors see the normal confirmation, no notifications or feeds are sent. Typos in email addresses and the per-IP limits still show an error."
+msgstr "Lets you review what was blocked. Visitors see the normal confirmation, no notifications or feeds are sent. Typos in email addresses and the per-IP limits still show an error."

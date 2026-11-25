@@ -118,6 +118,22 @@ final class CB_OpenPorte_Companion_OpenPorte
     }
 
     /**
+     * Load the widget script/styles up front. OpenPorte only enqueues them while
+     * rendering a widget, which misses widgets that arrive later via AJAX (e.g.
+     * the last page of a multi-page Gravity Form).
+     */
+    public static function enqueueWidgetAssets(): void
+    {
+        if (function_exists('openporte_enqueue_scripts')) {
+            openporte_enqueue_scripts();
+        }
+
+        if (function_exists('openporte_enqueue_styles')) {
+            openporte_enqueue_styles();
+        }
+    }
+
+    /**
      * @param string $context Form surface, used by OpenPorte's per-surface replay
      *                        limit (`openporte_replay_limit`). Ignored before 1.30.0.
      */

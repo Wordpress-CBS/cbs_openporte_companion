@@ -35,6 +35,10 @@ Companion for OpenPorte: enables Gravity Forms + Contact Form 7 integrations on 
 
 * Email check (Gravity Forms email fields on protected forms, Settings → OpenPorte Stats → Email check): blocks disposable providers (`data/disposable-domains.txt`, from github.com/disposable-email-domains, CC0: refresh it with each release), domains without a mail server (MX / A record, null MX; cached, fails open on DNS errors), abuse-heavy TLDs (editable list), and an admin blocklist; suggests corrections for common typo domains (global, NL, ZA, UK providers). An allowlist skips all checks. Rejections are logged; all but typos count towards the IP's failure limit. Filters: `cb_openporte_companion_email_check` (per form/field), `cb_openporte_companion_disposable_domains`.
 
+* Content filter (opt-in, off by default; Settings → OpenPorte Stats → Content filter): checks text, textarea and name fields of protected forms for too many links (default max 2 per field; http(s):// and www. addresses, also inside HTML/BBCode), blocked words/phrases (whole words, not case-sensitive) and scripts the visitors don't write in (Cyrillic and CJK pre-ticked, Arabic optional). Website and email fields are not checked. Rejections are logged and count towards the IP's failure limit. Filter: `cb_openporte_companion_content_filter` (per form).
+
+* Site hardening (Settings → OpenPorte Stats → Site hardening; runs even without OpenPorte): block XML-RPC incl. pingbacks (on), hide usernames: ?author=N, public REST user list, user sitemap, username-revealing login errors (on), limit failed logins: 5 per IP per 15 min → 15 min lockout (on; filters `cb_openporte_companion_login_max_failures`, `cb_openporte_companion_login_lockout`), close comments site-wide (off, opt-in). Turn XML-RPC blocking off if the site uses the WordPress app or Jetpack.
+
 == Changelog ==
 
 = 1.6.0 =
@@ -42,9 +46,12 @@ Companion for OpenPorte: enables Gravity Forms + Contact Form 7 integrations on 
 * Fix: fatal error on every protected Gravity Forms submission (`GFCommon::get_max_page_number()` does not exist; now `GFFormDisplay`).
 * New: OpenPorte compatibility check + adapter (`includes/openporte.php`); GF protection disables itself with an admin notice instead of breaking.
 * New: one use per solved token on Gravity Forms; verification passes the `gravityforms` surface.
+* Fix: multi-page AJAX forms (e.g. donation flows) got no working widget on the last page, because OpenPorte's widget script only loads when a widget is rendered; the companion now loads it for every protected form.
 * Security: verification moved to form level (`gform_validation`); conditional logic or a last page without inputs no longer skips the check.
 * Security: strict single-use tokens (atomic claim), closing concurrent-replay acceptance.
 * Security: per-IP rate limits for submissions and failures, Cloudflare-aware IP detection.
+* New: site hardening (XML-RPC, username enumeration, login throttling, optional comment closing).
+* New: opt-in content filter (links, blocked words, scripts).
 * New: email check (disposable providers, no mail server, abuse TLDs, typo suggestions, block/allow lists).
 * New: failure log with masked IP, pseudonymous source hash, user agent and reason; admin overview and privacy-policy text.
 * New: `Requires Plugins: openporte` header.

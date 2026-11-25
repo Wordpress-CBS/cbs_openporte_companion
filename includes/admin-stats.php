@@ -16,6 +16,8 @@ final class CB_OpenPorte_Companion_Admin_Stats
         add_action('admin_post_cb_openporte_companion_save_forms', [self::class, 'handleSaveForms']);
         add_action('admin_post_cb_openporte_companion_clear_log', [self::class, 'handleClearLog']);
         add_action('admin_post_cb_openporte_companion_save_email', [self::class, 'handleSaveEmail']);
+        add_action('admin_post_cb_openporte_companion_save_content', [self::class, 'handleSaveContent']);
+        add_action('admin_post_cb_openporte_companion_save_hardening', [self::class, 'handleSaveHardening']);
         add_action('admin_init', [self::class, 'addPrivacyPolicyContent']);
         add_filter(
             'plugin_action_links_' . plugin_basename(CB_OPENPORTE_COMPANION_PATH . 'cb_openporte_companion.php'),
@@ -98,6 +100,118 @@ final class CB_OpenPorte_Companion_Admin_Stats
         exit;
     }
 
+    public static function handleSaveContent(): void
+    {
+        if (! current_user_can('manage_options')) {
+            wp_die(esc_html__('You do not have permission to change these settings.', 'cb_openporte_companion'));
+        }
+
+        check_admin_referer('cb_openporte_companion_save_content');
+
+        // phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cleaned below
+        $scripts = isset($_POST['cbop_content_scripts']) ? array_map('sanitize_key', (array) wp_unslash($_POST['cbop_content_scripts'])) : [];
+
+        update_option(CB_OpenPorte_Companion_Content_Filter::OPTION_KEY, [
+            'enabled' => ! empty($_POST['cbop_content_enabled']),
+            'max_links' => isset($_POST['cbop_content_max_links']) ? max(0, absint($_POST['cbop_content_max_links'])) : 2,
+            'words' => CB_OpenPorte_Companion_Content_Filter::cleanWords(isset($_POST['cbop_content_words']) ? (string) wp_unslash($_POST['cbop_content_words']) : ''),
+            'scripts' => array_values(array_intersect($scripts, CB_OpenPorte_Companion_Content_Filter::scriptKeys())),
+        ], false);
+        // phpcs:enable
+
+        wp_safe_redirect(add_query_arg('cb_openporte_content_saved', '1', admin_url('options-general.php?page=cb_openporte_companion_stats')));
+        exit;
+    }
+
+    public static function handleSaveHardening(): void
+    {
+        if (! current_user_can('manage_options')) {
+            wp_die(esc_html__('You do not have permission to change these settings.', 'cb_openporte_companion'));
+        }
+
+        check_admin_referer('cb_openporte_companion_save_hardening');
+
+        update_option(CB_OpenPorte_Companion_Hardening::OPTION_KEY, [
+            'xmlrpc' => ! empty($_POST['cbop_hard_xmlrpc']),
+            'users' => ! empty($_POST['cbop_hard_users']),
+            'login' => ! empty($_POST['cbop_hard_login']),
+            'comments' => ! empty($_POST['cbop_hard_comments']),
+        ], false);
+
+        wp_safe_redirect(add_query_arg('cb_openporte_hardening_saved', '1', admin_url('options-general.php?page=cb_openporte_companion_stats')));
+        exit;
+    }
+
+    private static function renderHardeningSettings(): void
+    {
+        $s = CB_OpenPorte_Companion_Hardening::settings();
+        $items = [
+            'xmlrpc' => [__('Block XML-RPC', 'cb_openporte_companion'), __('Stops password guessing via xmlrpc.php and pingback spam. Turn off only if you use the WordPress mobile app or Jetpack.', 'cb_openporte_companion')],
+            'users' => [__('Hide usernames', 'cb_openporte_companion'), __('Blocks ?author=N scans, the public REST user list and the user sitemap, and makes login errors not reveal whether a username exists.', 'cb_openporte_companion')],
+            'login' => [__('Limit failed logins', 'cb_openporte_companion'), __('5 failed logins from one IP within 15 minutes locks that IP out of the login for 15 minutes.', 'cb_openporte_companion')],
+            'comments' => [__('Close comments site-wide', 'cb_openporte_companion'), __('Closes comments and pingbacks everywhere and refuses direct posts to wp-comments-post.php. Only if the site does not use comments.', 'cb_openporte_companion')],
+        ];
+        ?>
+        <h2><?php esc_html_e('Site hardening', 'cb_openporte_companion'); ?></h2>
+        <p class="description"><?php esc_html_e('Closes the usual spam and abuse routes outside your forms.', 'cb_openporte_companion'); ?></p>
+        <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+            <?php wp_nonce_field('cb_openporte_companion_save_hardening'); ?>
+            <input type="hidden" name="action" value="cb_openporte_companion_save_hardening">
+            <?php foreach ($items as $key => [$label, $help]) : ?>
+                <p>
+                    <label><input type="checkbox" name="cbop_hard_<?php echo esc_attr($key); ?>" value="1" <?php checked($s[$key]); ?>> <strong><?php echo esc_html($label); ?></strong></label><br>
+                    <span class="description"><?php echo esc_html($help); ?></span>
+                </p>
+            <?php endforeach; ?>
+            <?php submit_button(__('Save site hardening', 'cb_openporte_companion'), 'primary', 'submit', false); ?>
+        </form>
+        <?php
+    }
+
+    private static function renderContentSettings(): void
+    {
+        if (! class_exists('CB_OpenPorte_Companion_Content_Filter')) {
+            return;
+        }
+
+        $s = CB_OpenPorte_Companion_Content_Filter::settings();
+        $scriptLabels = [
+            'cyrillic' => __('Cyrillic (Russian, Ukrainian, …)', 'cb_openporte_companion'),
+            'cjk' => __('Chinese, Japanese, Korean', 'cb_openporte_companion'),
+            'arabic' => __('Arabic', 'cb_openporte_companion'),
+        ];
+        ?>
+        <h2><?php esc_html_e('Content filter', 'cb_openporte_companion'); ?></h2>
+        <p class="description"><?php esc_html_e('Optional, simple checks on the text fields of the protected Gravity Forms. Off by default.', 'cb_openporte_companion'); ?></p>
+        <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+            <?php wp_nonce_field('cb_openporte_companion_save_content'); ?>
+            <input type="hidden" name="action" value="cb_openporte_companion_save_content">
+            <p><label><input type="checkbox" name="cbop_content_enabled" value="1" <?php checked($s['enabled']); ?>> <strong><?php esc_html_e('Enable content filter', 'cb_openporte_companion'); ?></strong></label></p>
+            <table class="form-table" role="presentation">
+                <tr>
+                    <th scope="row"><label for="cbop_content_max_links"><?php esc_html_e('Maximum links per field', 'cb_openporte_companion'); ?></label></th>
+                    <td><input type="number" min="0" max="50" id="cbop_content_max_links" name="cbop_content_max_links" value="<?php echo esc_attr((string) $s['max_links']); ?>" class="small-text">
+                    <p class="description"><?php esc_html_e('0 = no links allowed. Website fields are not checked.', 'cb_openporte_companion'); ?></p></td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e('Block text in these scripts', 'cb_openporte_companion'); ?></th>
+                    <td>
+                        <?php foreach ($scriptLabels as $key => $label) : ?>
+                            <label style="display:block;"><input type="checkbox" name="cbop_content_scripts[]" value="<?php echo esc_attr($key); ?>" <?php checked(in_array($key, $s['scripts'], true)); ?>> <?php echo esc_html($label); ?></label>
+                        <?php endforeach; ?>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="cbop_content_words"><?php esc_html_e('Blocked words / phrases', 'cb_openporte_companion'); ?></label></th>
+                    <td><textarea id="cbop_content_words" name="cbop_content_words" rows="5" class="large-text code"><?php echo esc_textarea(implode("\n", $s['words'])); ?></textarea>
+                    <p class="description"><?php esc_html_e('One per line, not case-sensitive, whole words only (e.g. "casino" does not block "casinos").', 'cb_openporte_companion'); ?></p></td>
+                </tr>
+            </table>
+            <?php submit_button(__('Save content filter', 'cb_openporte_companion'), 'primary', 'submit', false); ?>
+        </form>
+        <?php
+    }
+
     private static function renderEmailSettings(): void
     {
         if (! class_exists('CB_OpenPorte_Companion_Email_Check')) {
@@ -178,6 +292,7 @@ final class CB_OpenPorte_Companion_Admin_Stats
         update_option(CB_OpenPorte_Companion_Gravity_Forms::FORMS_OPTION_KEY, [
             'mode' => $mode,
             'ids' => array_values(array_filter($ids)),
+            'spam_mode' => ! empty($_POST['cb_openporte_spam_mode']),
         ], false);
 
         wp_safe_redirect(add_query_arg('cb_openporte_forms_saved', '1', admin_url('options-general.php?page=cb_openporte_companion_stats')));
@@ -221,6 +336,13 @@ final class CB_OpenPorte_Companion_Admin_Stats
                     <?php endforeach; ?>
                 </ul>
             </fieldset>
+            <p>
+                <label>
+                    <input type="checkbox" name="cb_openporte_spam_mode" value="1" <?php checked($settings['spam_mode']); ?>>
+                    <?php esc_html_e('Store blocked submissions in the Gravity Forms spam folder instead of showing an error', 'cb_openporte_companion'); ?>
+                </label><br>
+                <span class="description"><?php esc_html_e('Lets you review what was blocked. Visitors see the normal confirmation, no notifications or feeds are sent. Typos in email addresses and the per-IP limits still show an error.', 'cb_openporte_companion'); ?></span>
+            </p>
             <?php submit_button(__('Save forms', 'cb_openporte_companion'), 'primary', 'submit', false); ?>
         </form>
         <?php
@@ -253,6 +375,18 @@ final class CB_OpenPorte_Companion_Admin_Stats
                 . '</p></div>';
         }
 
+        if (isset($_GET['cb_openporte_hardening_saved'])) {
+            echo '<div class="notice notice-success is-dismissible"><p>'
+                . esc_html__('Site hardening saved.', 'cb_openporte_companion')
+                . '</p></div>';
+        }
+
+        if (isset($_GET['cb_openporte_content_saved'])) {
+            echo '<div class="notice notice-success is-dismissible"><p>'
+                . esc_html__('Content filter saved.', 'cb_openporte_companion')
+                . '</p></div>';
+        }
+
         if (isset($_GET['cb_openporte_email_saved'])) {
             echo '<div class="notice notice-success is-dismissible"><p>'
                 . esc_html__('Email check saved.', 'cb_openporte_companion')
@@ -274,6 +408,8 @@ final class CB_OpenPorte_Companion_Admin_Stats
             <?php self::renderFailureLog(); ?>
             <?php self::renderFormsSettings(); ?>
             <?php self::renderEmailSettings(); ?>
+            <?php self::renderContentSettings(); ?>
+            <?php self::renderHardeningSettings(); ?>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="margin-top: 2rem;">
                 <?php wp_nonce_field('cb_openporte_companion_reset_stats'); ?>
                 <input type="hidden" name="action" value="cb_openporte_companion_reset_stats">

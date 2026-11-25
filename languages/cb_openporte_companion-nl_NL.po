@@ -4,6 +4,7 @@ msgstr ""
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: cb_openporte_companion\n"
 
@@ -274,3 +275,131 @@ msgstr "Bedoelde je %s?"
 
 msgid "Please use a valid, permanent email address."
 msgstr "Gebruik een geldig, permanent e-mailadres."
+
+msgid "Your message contains content that is not allowed."
+msgstr "Je bericht bevat inhoud die niet is toegestaan."
+
+msgid "Please remove the links from your message."
+msgstr "Verwijder de links uit je bericht."
+
+msgid "Content: too many links"
+msgstr "Inhoud: te veel links"
+
+msgid "Content: blocked word"
+msgstr "Inhoud: geblokkeerd woord"
+
+msgid "Content: blocked script/alphabet"
+msgstr "Inhoud: geblokkeerd schrift/alfabet"
+
+msgid "Cyrillic (Russian, Ukrainian, …)"
+msgstr "Cyrillisch (Russisch, Oekraïens, …)"
+
+msgid "Chinese, Japanese, Korean"
+msgstr "Chinees, Japans, Koreaans"
+
+msgid "Arabic"
+msgstr "Arabisch"
+
+msgid "Content filter"
+msgstr "Inhoudsfilter"
+
+msgid "Optional, simple checks on the text fields of the protected Gravity Forms. Off by default."
+msgstr "Optionele, eenvoudige controles op de tekstvelden van de beschermde Gravity Forms. Standaard uit."
+
+msgid "Enable content filter"
+msgstr "Inhoudsfilter inschakelen"
+
+msgid "Maximum links per field"
+msgstr "Maximaal aantal links per veld"
+
+msgid "0 = no links allowed. Website fields are not checked."
+msgstr "0 = geen links toegestaan. Websitevelden worden niet gecontroleerd."
+
+msgid "Block text in these scripts"
+msgstr "Tekst in deze schriften blokkeren"
+
+msgid "Blocked words / phrases"
+msgstr "Geblokkeerde woorden / zinnen"
+
+msgid "One per line, not case-sensitive, whole words only (e.g. \"casino\" does not block \"casinos\")."
+msgstr "Eén per regel, niet hoofdlettergevoelig, alleen hele woorden (bijv. \"casino\" blokkeert \"casinos\" niet)."
+
+msgid "Save content filter"
+msgstr "Inhoudsfilter opslaan"
+
+msgid "Content filter saved."
+msgstr "Inhoudsfilter opgeslagen."
+
+#, php-format
+msgid "Please use at most %d link in your message."
+msgid_plural "Please use at most %d links in your message."
+msgstr[0] "Gebruik maximaal %d link in je bericht."
+msgstr[1] "Gebruik maximaal %d links in je bericht."
+
+msgid "Error:"
+msgstr "Fout:"
+
+msgid "The username or password is incorrect."
+msgstr "De gebruikersnaam of het wachtwoord is onjuist."
+
+msgid "Too many failed login attempts. Please try again in 15 minutes."
+msgstr "Te veel mislukte inlogpogingen. Probeer het over 15 minuten opnieuw."
+
+msgid "Comments are closed."
+msgstr "Reacties zijn gesloten."
+
+msgid "Block XML-RPC"
+msgstr "XML-RPC blokkeren"
+
+msgid "Stops password guessing via xmlrpc.php and pingback spam. Turn off only if you use the WordPress mobile app or Jetpack."
+msgstr "Stopt het raden van wachtwoorden via xmlrpc.php en pingback-spam. Zet dit alleen uit als je de WordPress-app of Jetpack gebruikt."
+
+msgid "Hide usernames"
+msgstr "Gebruikersnamen verbergen"
+
+msgid "Blocks ?author=N scans, the public REST user list and the user sitemap, and makes login errors not reveal whether a username exists."
+msgstr "Blokkeert ?author=N-scans, de openbare REST-gebruikerslijst en de gebruikerssitemap, en zorgt dat inlogfouten niet verraden of een gebruikersnaam bestaat."
+
+msgid "Limit failed logins"
+msgstr "Mislukte inlogpogingen beperken"
+
+msgid "5 failed logins from one IP within 15 minutes locks that IP out of the login for 15 minutes."
+msgstr "Na 5 mislukte inlogpogingen vanaf één IP-adres binnen 15 minuten wordt dat IP-adres 15 minuten van het inloggen uitgesloten."
+
+msgid "Close comments site-wide"
+msgstr "Reacties op de hele site sluiten"
+
+msgid "Closes comments and pingbacks everywhere and refuses direct posts to wp-comments-post.php. Only if the site does not use comments."
+msgstr "Sluit reacties en pingbacks overal en weigert directe verzoeken naar wp-comments-post.php. Alleen als de site geen reacties gebruikt."
+
+msgid "Site hardening"
+msgstr "Beveiliging van de site"
+
+msgid "Closes the usual spam and abuse routes outside your forms."
+msgstr "Sluit de gebruikelijke routes voor spam en misbruik buiten je formulieren."
+
+msgid "Save site hardening"
+msgstr "Beveiliging opslaan"
+
+msgid "Site hardening saved."
+msgstr "Beveiliging opgeslagen."
+
+#. translators: reason label
+msgid "Anti-spam check failed (%s)"
+msgstr "Anti-spamcontrole mislukt (%s)"
+
+#. translators: reason label
+msgid "Email check failed (%s)"
+msgstr "E-mailcontrole mislukt (%s)"
+
+#. translators: reason label
+msgid "Content filter (%s)"
+msgstr "Inhoudsfilter (%s)"
+
+#. translators: reason label
+msgid "Store blocked submissions in the Gravity Forms spam folder instead of showing an error"
+msgstr "Geblokkeerde inzendingen opslaan in de spam-map van Gravity Forms in plaats van een foutmelding te tonen"
+
+#. translators: reason label
+msgid "Lets you review what was blocked. Visitors see the normal confirmation, no notifications or feeds are sent. Typos in email addresses and the per-IP limits still show an error."
+msgstr "Zo kun je nalopen wat is geblokkeerd. Bezoekers zien de normale bevestiging, er worden geen notificaties of feeds verstuurd. Typefouten in e-mailadressen en de limieten per IP tonen nog steeds een foutmelding."

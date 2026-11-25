@@ -423,6 +423,14 @@ final class CB_OpenPorte_Companion_Failure_Log
             case 'email_typo':
                 return __('Email: typo in domain', 'cb_openporte_companion');
             default:
+                if (class_exists('CB_OpenPorte_Companion_Content_Filter')) {
+                    $label = CB_OpenPorte_Companion_Content_Filter::reasonLabel($reason);
+
+                    if ($label !== null) {
+                        return $label;
+                    }
+                }
+
                 return __('Rejected (invalid or reused)', 'cb_openporte_companion');
         }
     }
