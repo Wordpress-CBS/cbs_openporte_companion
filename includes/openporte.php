@@ -20,7 +20,7 @@ final class CB_OpenPorte_Companion_OpenPorte
     public const MIN_VERSION = '1.27.0';
 
     /** Newest OpenPorte version this plugin was checked against. */
-    public const TESTED_UP_TO = '1.30.1';
+    public const TESTED_UP_TO = '1.30.3';
 
     private const REQUIRED_METHODS = ['verify', 'render_widget'];
 
