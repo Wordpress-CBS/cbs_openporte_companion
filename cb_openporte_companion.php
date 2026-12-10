@@ -1,13 +1,14 @@
 <?php
 /**
- * Plugin Name:       Code Blauw OpenPorte Companion
- * Plugin URI:        https://code-blauw.nl
+ * Plugin Name:       OpenPorte Companion
+ * Plugin URI:        https://github.com/Wordpress-CBS/cbs_openporte_companion
+ * Update URI:        https://github.com/Wordpress-CBS/cbs_openporte_companion
  * Description:       Auto-injects OpenPorte on Gravity Forms, enables GF/CF7 integrations by default, and logs verification stats in WP admin.
  * Version:           1.6.0
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Requires Plugins:  openporte
- * Author:            Code Blauw
+ * Author:            Wordpress-CBS
  * License:           GPL-2.0-or-later
  * Text Domain:       cb_openporte_companion
  */
@@ -37,6 +38,10 @@ function cb_openporte_companion_deactivate(): void
 }
 
 require_once CB_OPENPORTE_COMPANION_PATH . 'includes/i18n.php';
+require_once CB_OPENPORTE_COMPANION_PATH . 'includes/class-cb-plugin-updater.php';
+
+// Updates come from the GitHub Releases of this (public) repository.
+CB_Plugin_Updater::register(__FILE__, 'Wordpress-CBS/cbs_openporte_companion');
 
 add_action('init', 'cb_openporte_companion_load_textdomain');
 add_filter('plugin_locale', 'cb_openporte_companion_plugin_locale', 10, 2);
@@ -110,7 +115,7 @@ function cb_openporte_companion_missing_openporte_notice(): void
     printf(
         '<div class="notice notice-warning"><p>%s</p></div>',
         esc_html__(
-            'Code Blauw OpenPorte Companion requires the OpenPorte plugin to be installed and active.',
+            'OpenPorte Companion requires the OpenPorte plugin to be installed and active.',
             'cb_openporte_companion'
         )
     );
@@ -127,7 +132,7 @@ function cb_openporte_companion_incompatible_notice(): void
         esc_html(sprintf(
             /* translators: %s: installed OpenPorte version */
             __(
-                'Code Blauw OpenPorte Companion is not compatible with the installed OpenPorte version (%s). Gravity Forms auto-protection is disabled until the companion is updated. Missing:',
+                'OpenPorte Companion is not compatible with the installed OpenPorte version (%s). Gravity Forms auto-protection is disabled until the companion is updated. Missing:',
                 'cb_openporte_companion'
             ),
             CB_OpenPorte_Companion_OpenPorte::version() ?? '?'
@@ -156,7 +161,7 @@ function cb_openporte_companion_untested_notice(): void
         esc_html(sprintf(
             /* translators: 1: installed OpenPorte version, 2: last tested OpenPorte version */
             __(
-                'OpenPorte %1$s is newer than the version Code Blauw OpenPorte Companion was tested with (%2$s). Please check that Gravity Forms protection still works.',
+                'OpenPorte %1$s is newer than the version OpenPorte Companion was tested with (%2$s). Please check that Gravity Forms protection still works.',
                 'cb_openporte_companion'
             ),
             (string) CB_OpenPorte_Companion_OpenPorte::version(),

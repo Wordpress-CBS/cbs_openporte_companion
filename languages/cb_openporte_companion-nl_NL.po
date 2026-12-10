@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Code Blauw OpenPorte Companion 1.4.0\n"
+"Project-Id-Version: OpenPorte Companion 1.4.0\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,8 +14,8 @@ msgstr "We konden niet verifiëren dat je geen robot bent. Voltooi de controle e
 msgid "Verification"
 msgstr "Verificatie"
 
-msgid "Code Blauw OpenPorte Companion requires the OpenPorte plugin to be installed and active."
-msgstr "Code Blauw OpenPorte Companion vereist dat de OpenPorte-plugin is geïnstalleerd en actief."
+msgid "OpenPorte Companion requires the OpenPorte plugin to be installed and active."
+msgstr "OpenPorte Companion vereist dat de OpenPorte-plugin is geïnstalleerd en actief."
 
 msgid "OpenPorte verification stats"
 msgstr "OpenPorte-verificatiestatistieken"
@@ -84,12 +84,12 @@ msgid "Save forms"
 msgstr "Formulieren opslaan"
 
 #, php-format
-msgid "Code Blauw OpenPorte Companion is not compatible with the installed OpenPorte version (%s). Gravity Forms auto-protection is disabled until the companion is updated. Missing:"
-msgstr "Code Blauw OpenPorte Companion is niet compatibel met de geïnstalleerde OpenPorte-versie (%s). Automatische Gravity Forms-beveiliging staat uit totdat de companion is bijgewerkt. Ontbreekt:"
+msgid "OpenPorte Companion is not compatible with the installed OpenPorte version (%s). Gravity Forms auto-protection is disabled until the companion is updated. Missing:"
+msgstr "OpenPorte Companion is niet compatibel met de geïnstalleerde OpenPorte-versie (%s). Automatische Gravity Forms-beveiliging staat uit totdat de companion is bijgewerkt. Ontbreekt:"
 
 #, php-format
-msgid "OpenPorte %1$s is newer than the version Code Blauw OpenPorte Companion was tested with (%2$s). Please check that Gravity Forms protection still works."
-msgstr "OpenPorte %1$s is nieuwer dan de versie waarmee Code Blauw OpenPorte Companion is getest (%2$s). Controleer of de Gravity Forms-beveiliging nog werkt."
+msgid "OpenPorte %1$s is newer than the version OpenPorte Companion was tested with (%2$s). Please check that Gravity Forms protection still works."
+msgstr "OpenPorte %1$s is nieuwer dan de versie waarmee OpenPorte Companion is getest (%2$s). Controleer of de Gravity Forms-beveiliging nog werkt."
 
 msgid "No token"
 msgstr "Geen token"
@@ -194,14 +194,14 @@ msgstr "Verifiëren"
 msgid "%1$s — %2$d passed, %3$d failed"
 msgstr "%1$s — %2$d geslaagd, %3$d mislukt"
 
-msgid "Code Blauw OpenPorte Companion"
-msgstr "Code Blauw OpenPorte Companion"
+msgid "OpenPorte Companion"
+msgstr "OpenPorte Companion"
 
-msgid "https://code-blauw.nl"
-msgstr "https://code-blauw.nl"
+msgid "https://github.com/Wordpress-CBS/cbs_openporte_companion"
+msgstr "https://github.com/Wordpress-CBS/cbs_openporte_companion"
 
-msgid "Code Blauw"
-msgstr "Code Blauw"
+msgid "Wordpress-CBS"
+msgstr "Wordpress-CBS"
 
 msgid "Other"
 msgstr "Overig"

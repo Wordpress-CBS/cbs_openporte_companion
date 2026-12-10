@@ -270,7 +270,7 @@ final class CB_OpenPorte_Companion_Admin_Stats
         }
 
         wp_add_privacy_policy_content(
-            'Code Blauw OpenPorte Companion',
+            'OpenPorte Companion',
             '<p>' . esc_html__(
                 'When a form submission fails the anti-spam check, we store the time, the form, a shortened version of your IP address (the last part removed), a one-way pseudonymous code derived from your IP address, your browser\'s user agent and the page address. We use this only to detect and block abuse, and delete it automatically after 30 days.',
                 'cb_openporte_companion'

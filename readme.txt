@@ -1,5 +1,5 @@
-=== Code Blauw OpenPorte Companion ===
-Contributors: codeblauw
+=== OpenPorte Companion ===
+Contributors: wordpress-cbs
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 8.1
