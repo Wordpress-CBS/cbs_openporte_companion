@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches plugin version
+        run: |
+          main=$(ls *.php | xargs grep -l '^ \* Plugin Name:' | head -n1)
+          version=$(sed -nE 's/^ \* Version:[[:space:]]*//p' "$main" | tr -d '\r')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match plugin header Version $version in $main" >&2
+            exit 1
+          fi
+
+      - name: Build zip
+        run: |
+          slug="${GITHUB_REPOSITORY#*/}"
+          mkdir -p "build/$slug"
+          rsync -a \
+            --exclude='.git' --exclude='.github' --exclude='.gitignore' \
+            --exclude='bin' --exclude='build' --exclude='node_modules' --exclude='*.zip' \
+            ./ "build/$slug/"
+          (cd build && zip -qr "../$slug.zip" "$slug")
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          slug="${GITHUB_REPOSITORY#*/}"
+          gh release create "$GITHUB_REF_NAME" "$slug.zip" \
+            --title "$GITHUB_REF_NAME" --generate-notes
