@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/Wordpress-CBS/cbs_openporte_companion
  * Update URI:        https://github.com/Wordpress-CBS/cbs_openporte_companion
  * Description:       Auto-injects OpenPorte on Gravity Forms, enables GF/CF7 integrations by default, and logs verification stats in WP admin.
- * Version:           1.6.1
+ * Version:           1.6.2
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Requires Plugins:  openporte
@@ -31,7 +31,7 @@ if (defined('CB_OPENPORTE_COMPANION_VERSION')) {
     return;
 }
 
-define('CB_OPENPORTE_COMPANION_VERSION', '1.6.1');
+define('CB_OPENPORTE_COMPANION_VERSION', '1.6.2');
 define('CB_OPENPORTE_COMPANION_FILE', __FILE__);
 define('CB_OPENPORTE_COMPANION_PATH', plugin_dir_path(__FILE__));
 

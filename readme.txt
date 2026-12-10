@@ -3,7 +3,7 @@ Contributors: wordpress-cbs
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 8.1
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 
 Companion for OpenPorte: enables Gravity Forms + Contact Form 7 integrations on activate, auto-injects the OpenPorte widget before the Gravity Forms submit button when no OpenPorte field is on the form, and records verification stats on the Dashboard home widget and under Settings → OpenPorte Stats.
