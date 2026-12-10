@@ -108,13 +108,40 @@ final class CB_OpenPorte_Companion_OpenPorte
         return (string) get_option(self::GF_INTEGRATION_OPTION, '');
     }
 
-    /** Widget HTML for the given mode, passed through OpenPorte's own kses allowlist. */
+    /**
+     * Widget HTML for the given mode, passed through OpenPorte's own kses allowlist.
+     *
+     * WordPress 7.2's HTML-API based wp_kses() treats <noscript> as a "special atomic
+     * element" and truncates the output from there on, which made the captcha widget
+     * (and with it the whole Gravity Form) disappear. The <noscript> block is therefore
+     * taken out before filtering and re-added afterwards as escaped plain text, so it
+     * never goes through the parser.
+     */
     public static function renderWidget(string $mode): string
     {
-        return wp_kses(
-            (string) OpenPortePlugin::$instance->render_widget($mode, true),
-            OpenPortePlugin::$html_espace_allowed_tags
+        $html = (string) OpenPortePlugin::$instance->render_widget($mode, true);
+        $noscript = '';
+
+        $html = (string) preg_replace_callback(
+            '#<noscript\b[^>]*>(.*?)</noscript>#is',
+            static function (array $match) use (&$noscript): string {
+                $text = trim(wp_strip_all_tags($match[1]));
+
+                if ($text !== '') {
+                    $noscript .= '<noscript><div class="altcha-no-javascript">'
+                        . esc_html(html_entity_decode($text, ENT_QUOTES, 'UTF-8'))
+                        . '</div></noscript>';
+                }
+
+                return '';
+            },
+            $html
         );
+
+        $allowed = OpenPortePlugin::$html_espace_allowed_tags;
+        unset($allowed['noscript']);
+
+        return wp_kses($html, $allowed) . $noscript;
     }
 
     /**
