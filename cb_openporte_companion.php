@@ -19,6 +19,18 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// Another copy of this plugin (e.g. installed under a different folder name) is already loaded:
+// stay out of its way instead of redeclaring everything and crashing the site.
+if (defined('CB_OPENPORTE_COMPANION_VERSION')) {
+    add_action('admin_notices', static function (): void {
+        if (current_user_can('activate_plugins')) {
+            echo '<div class="notice notice-error"><p>OpenPorte Companion is installed twice. Deactivate and delete the duplicate copy.</p></div>';
+        }
+    });
+
+    return;
+}
+
 define('CB_OPENPORTE_COMPANION_VERSION', '1.6.1');
 define('CB_OPENPORTE_COMPANION_FILE', __FILE__);
 define('CB_OPENPORTE_COMPANION_PATH', plugin_dir_path(__FILE__));
